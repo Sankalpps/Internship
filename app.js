@@ -99,12 +99,12 @@ const translations = {
     step4: "Equipment arrives ready to use.",
     helpTitle: "Need help?",
     helpSubtitle: "Call +91 90000 00000 for assisted bookings.",
-    insightsTitle: "ML Insights (Basic)",
-    insightsSubtitle: "Simple predictions based on recent rental data.",
+    insightsTitle: "AI/ML Insights",
+    insightsSubtitle: "Linear regression and kNN trained on sample rental data.",
     demandLabel: "Demand prediction",
-    demandMetaDefault: "Select equipment",
+    demandMetaDefault: "Select equipment to run the model",
     forecastLabel: "Price forecast (next 7 days)",
-    forecastMetaDefault: "Based on recent rentals",
+    forecastMetaDefault: "Model forecast from recent rentals",
     riskLabel: "Availability risk",
     recommendLabel: "Recommended add-ons",
     bookingsTitle: "Recent Bookings",
@@ -152,12 +152,12 @@ const translations = {
     step4: "उपकरण उपयोग के लिए तैयार आता है।",
     helpTitle: "मदद चाहिए?",
     helpSubtitle: "सहायता के लिए +91 90000 00000 पर कॉल करें।",
-    insightsTitle: "एमएल इनसाइट्स (बेसिक)",
-    insightsSubtitle: "हाल की किराये की जानकारी पर आधारित सरल अनुमान।",
+    insightsTitle: "एआई/एमएल इनसाइट्स",
+    insightsSubtitle: "सैंपल डेटा पर प्रशिक्षित लीनियर रिग्रेशन और केएनएन।",
     demandLabel: "मांग का अनुमान",
-    demandMetaDefault: "उपकरण चुनें",
+    demandMetaDefault: "मॉडल चलाने के लिए उपकरण चुनें",
     forecastLabel: "कीमत अनुमान (अगले 7 दिन)",
-    forecastMetaDefault: "हाल के किराए पर आधारित",
+    forecastMetaDefault: "हाल के किराए से मॉडल अनुमान",
     riskLabel: "उपलब्धता जोखिम",
     recommendLabel: "अनुशंसित उपकरण",
     bookingsTitle: "हाल की बुकिंग",
@@ -173,49 +173,53 @@ const translations = {
   },
 };
 
-const demandHistory = {
-  "tractor-pro": [
-    { date: "2025-10-01", rentals: 6, price: 2300 },
-    { date: "2025-11-01", rentals: 7, price: 2350 },
-    { date: "2025-12-01", rentals: 8, price: 2400 },
-    { date: "2026-01-01", rentals: 9, price: 2450 },
-    { date: "2026-02-01", rentals: 10, price: 2500 },
-  ],
-  "harvester-max": [
-    { date: "2025-10-01", rentals: 4, price: 5000 },
-    { date: "2025-11-01", rentals: 5, price: 5100 },
-    { date: "2025-12-01", rentals: 6, price: 5200 },
-    { date: "2026-01-01", rentals: 5, price: 5150 },
-    { date: "2026-02-01", rentals: 6, price: 5250 },
-  ],
-  "plough-x2": [
-    { date: "2025-10-01", rentals: 5, price: 1100 },
-    { date: "2025-11-01", rentals: 6, price: 1150 },
-    { date: "2025-12-01", rentals: 6, price: 1200 },
-    { date: "2026-01-01", rentals: 5, price: 1180 },
-    { date: "2026-02-01", rentals: 6, price: 1220 },
-  ],
-  "seeder-smart": [
-    { date: "2025-10-01", rentals: 3, price: 1500 },
-    { date: "2025-11-01", rentals: 4, price: 1550 },
-    { date: "2025-12-01", rentals: 5, price: 1600 },
-    { date: "2026-01-01", rentals: 6, price: 1650 },
-    { date: "2026-02-01", rentals: 6, price: 1680 },
-  ],
-  "irrigation-pump": [
-    { date: "2025-10-01", rentals: 6, price: 850 },
-    { date: "2025-11-01", rentals: 7, price: 880 },
-    { date: "2025-12-01", rentals: 8, price: 900 },
-    { date: "2026-01-01", rentals: 9, price: 920 },
-    { date: "2026-02-01", rentals: 9, price: 940 },
-  ],
-  "sprayer-air": [
-    { date: "2025-10-01", rentals: 4, price: 1000 },
-    { date: "2025-11-01", rentals: 4, price: 1050 },
-    { date: "2025-12-01", rentals: 5, price: 1100 },
-    { date: "2026-01-01", rentals: 6, price: 1120 },
-    { date: "2026-02-01", rentals: 6, price: 1150 },
-  ],
+const rentalDataset = [
+  { equipmentId: "tractor-pro", monthIndex: 1, seasonIndex: 10, rentals: 6, price: 2300, availability: 6 },
+  { equipmentId: "tractor-pro", monthIndex: 2, seasonIndex: 11, rentals: 7, price: 2350, availability: 6 },
+  { equipmentId: "tractor-pro", monthIndex: 3, seasonIndex: 12, rentals: 8, price: 2400, availability: 6 },
+  { equipmentId: "tractor-pro", monthIndex: 4, seasonIndex: 1, rentals: 9, price: 2450, availability: 6 },
+  { equipmentId: "tractor-pro", monthIndex: 5, seasonIndex: 2, rentals: 10, price: 2500, availability: 6 },
+  { equipmentId: "tractor-pro", monthIndex: 6, seasonIndex: 3, rentals: 9, price: 2480, availability: 6 },
+  { equipmentId: "harvester-max", monthIndex: 1, seasonIndex: 10, rentals: 4, price: 5000, availability: 3 },
+  { equipmentId: "harvester-max", monthIndex: 2, seasonIndex: 11, rentals: 5, price: 5100, availability: 3 },
+  { equipmentId: "harvester-max", monthIndex: 3, seasonIndex: 12, rentals: 6, price: 5200, availability: 3 },
+  { equipmentId: "harvester-max", monthIndex: 4, seasonIndex: 1, rentals: 5, price: 5150, availability: 3 },
+  { equipmentId: "harvester-max", monthIndex: 5, seasonIndex: 2, rentals: 6, price: 5250, availability: 3 },
+  { equipmentId: "harvester-max", monthIndex: 6, seasonIndex: 3, rentals: 6, price: 5280, availability: 3 },
+  { equipmentId: "plough-x2", monthIndex: 1, seasonIndex: 10, rentals: 5, price: 1100, availability: 10 },
+  { equipmentId: "plough-x2", monthIndex: 2, seasonIndex: 11, rentals: 6, price: 1150, availability: 10 },
+  { equipmentId: "plough-x2", monthIndex: 3, seasonIndex: 12, rentals: 6, price: 1200, availability: 10 },
+  { equipmentId: "plough-x2", monthIndex: 4, seasonIndex: 1, rentals: 5, price: 1180, availability: 10 },
+  { equipmentId: "plough-x2", monthIndex: 5, seasonIndex: 2, rentals: 6, price: 1220, availability: 10 },
+  { equipmentId: "plough-x2", monthIndex: 6, seasonIndex: 3, rentals: 7, price: 1240, availability: 10 },
+  { equipmentId: "seeder-smart", monthIndex: 1, seasonIndex: 10, rentals: 3, price: 1500, availability: 8 },
+  { equipmentId: "seeder-smart", monthIndex: 2, seasonIndex: 11, rentals: 4, price: 1550, availability: 8 },
+  { equipmentId: "seeder-smart", monthIndex: 3, seasonIndex: 12, rentals: 5, price: 1600, availability: 8 },
+  { equipmentId: "seeder-smart", monthIndex: 4, seasonIndex: 1, rentals: 6, price: 1650, availability: 8 },
+  { equipmentId: "seeder-smart", monthIndex: 5, seasonIndex: 2, rentals: 6, price: 1680, availability: 8 },
+  { equipmentId: "seeder-smart", monthIndex: 6, seasonIndex: 3, rentals: 7, price: 1700, availability: 8 },
+  { equipmentId: "irrigation-pump", monthIndex: 1, seasonIndex: 10, rentals: 6, price: 850, availability: 14 },
+  { equipmentId: "irrigation-pump", monthIndex: 2, seasonIndex: 11, rentals: 7, price: 880, availability: 14 },
+  { equipmentId: "irrigation-pump", monthIndex: 3, seasonIndex: 12, rentals: 8, price: 900, availability: 14 },
+  { equipmentId: "irrigation-pump", monthIndex: 4, seasonIndex: 1, rentals: 9, price: 920, availability: 14 },
+  { equipmentId: "irrigation-pump", monthIndex: 5, seasonIndex: 2, rentals: 9, price: 940, availability: 14 },
+  { equipmentId: "irrigation-pump", monthIndex: 6, seasonIndex: 3, rentals: 10, price: 960, availability: 14 },
+  { equipmentId: "sprayer-air", monthIndex: 1, seasonIndex: 10, rentals: 4, price: 1000, availability: 9 },
+  { equipmentId: "sprayer-air", monthIndex: 2, seasonIndex: 11, rentals: 4, price: 1050, availability: 9 },
+  { equipmentId: "sprayer-air", monthIndex: 3, seasonIndex: 12, rentals: 5, price: 1100, availability: 9 },
+  { equipmentId: "sprayer-air", monthIndex: 4, seasonIndex: 1, rentals: 6, price: 1120, availability: 9 },
+  { equipmentId: "sprayer-air", monthIndex: 5, seasonIndex: 2, rentals: 6, price: 1150, availability: 9 },
+  { equipmentId: "sprayer-air", monthIndex: 6, seasonIndex: 3, rentals: 7, price: 1180, availability: 9 },
+];
+
+const modelStore = {
+  demand: {},
+  price: {},
+};
+
+const modelMetrics = {
+  demand: {},
+  price: {},
 };
 
 const catalogGrid = document.getElementById("catalogGrid");
@@ -266,6 +270,11 @@ const applyTranslations = (lang) => {
       node.setAttribute("placeholder", dictionary[key]);
     }
   });
+};
+
+const getTranslation = (key) => {
+  const lang = languageSelect?.value || "en";
+  return translations[lang]?.[key] || translations.en[key] || "";
 };
 
 const renderCatalog = (items) => {
@@ -328,53 +337,188 @@ const calculateDays = (start, end) => {
   return days > 0 ? days : 0;
 };
 
-const linearRegression = (values) => {
-  if (!values || values.length < 2) {
-    const last = values && values.length ? values[values.length - 1] : 0;
-    return { slope: 0, intercept: last };
+const average = (values) =>
+  values.length ? values.reduce((acc, val) => acc + val, 0) / values.length : 0;
+
+const normalizeFeatures = (features) => {
+  const columns = features[0]?.length || 0;
+  const means = Array(columns).fill(0);
+  const stds = Array(columns).fill(0);
+
+  features.forEach((row) => {
+    row.forEach((value, index) => {
+      means[index] += value;
+    });
+  });
+
+  means.forEach((_, index) => {
+    means[index] /= features.length || 1;
+  });
+
+  features.forEach((row) => {
+    row.forEach((value, index) => {
+      const diff = value - means[index];
+      stds[index] += diff * diff;
+    });
+  });
+
+  stds.forEach((_, index) => {
+    stds[index] = Math.sqrt(stds[index] / (features.length || 1)) || 1;
+  });
+
+  const normalized = features.map((row) =>
+    row.map((value, index) => (value - means[index]) / stds[index])
+  );
+
+  return { normalized, means, stds };
+};
+
+const trainLinearModel = (features, labels, options = {}) => {
+  const { learningRate = 0.08, iterations = 450 } = options;
+  const { normalized, means, stds } = normalizeFeatures(features);
+  const withBias = normalized.map((row) => [1, ...row]);
+  let weights = Array(withBias[0]?.length || 0).fill(0);
+
+  for (let step = 0; step < iterations; step += 1) {
+    const gradients = Array(weights.length).fill(0);
+    withBias.forEach((row, rowIndex) => {
+      const prediction = row.reduce((acc, value, idx) => acc + value * weights[idx], 0);
+      const error = prediction - labels[rowIndex];
+      row.forEach((value, idx) => {
+        gradients[idx] += error * value;
+      });
+    });
+
+    weights = weights.map(
+      (value, idx) => value - (learningRate / (labels.length || 1)) * gradients[idx]
+    );
   }
 
-  const n = values.length;
-  const sumX = values.reduce((acc, val, index) => acc + index, 0);
-  const sumY = values.reduce((acc, val) => acc + val, 0);
-  const sumXY = values.reduce((acc, val, index) => acc + index * val, 0);
-  const sumXX = values.reduce((acc, _, index) => acc + index * index, 0);
+  return { weights, means, stds };
+};
 
-  const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX || 1);
-  const intercept = (sumY - slope * sumX) / n;
-  return { slope, intercept };
+const predictWithModel = (features, model) => {
+  const normalized = features.map(
+    (value, index) => (value - model.means[index]) / (model.stds[index] || 1)
+  );
+  const withBias = [1, ...normalized];
+  return withBias.reduce((acc, value, idx) => acc + value * model.weights[idx], 0);
+};
+
+const evaluateMse = (features, labels, model) => {
+  if (!labels.length) return 0;
+  const errors = labels.map((label, index) => {
+    const prediction = predictWithModel(features[index], model);
+    const diff = prediction - label;
+    return diff * diff;
+  });
+  return average(errors);
+};
+
+const getRecordsByEquipment = (equipmentId) =>
+  rentalDataset.filter((record) => record.equipmentId === equipmentId);
+
+const getLatestRecord = (equipmentId) => {
+  const records = getRecordsByEquipment(equipmentId);
+  return records[records.length - 1];
+};
+
+const trainModels = () => {
+  equipmentCatalog.forEach((item) => {
+    const records = getRecordsByEquipment(item.id);
+    if (records.length < 2) return;
+
+    const demandFeatures = records.map((record) => [
+      record.monthIndex,
+      record.seasonIndex,
+      record.price,
+      record.availability,
+    ]);
+    const demandLabels = records.map((record) => record.rentals);
+    const demandModel = trainLinearModel(demandFeatures, demandLabels);
+    modelStore.demand[item.id] = demandModel;
+    modelMetrics.demand[item.id] = evaluateMse(demandFeatures, demandLabels, demandModel);
+
+    const priceFeatures = records.map((record) => [
+      record.monthIndex,
+      record.seasonIndex,
+      record.rentals,
+      record.availability,
+    ]);
+    const priceLabels = records.map((record) => record.price);
+    const priceModel = trainLinearModel(priceFeatures, priceLabels);
+    modelStore.price[item.id] = priceModel;
+    modelMetrics.price[item.id] = evaluateMse(priceFeatures, priceLabels, priceModel);
+  });
+};
+
+const getAverageRentals = (equipmentId) => {
+  const records = getRecordsByEquipment(equipmentId);
+  return average(records.map((record) => record.rentals));
+};
+
+const predictDemand = (equipmentId) => {
+  const model = modelStore.demand[equipmentId];
+  const record = getLatestRecord(equipmentId);
+  const equipment = equipmentCatalog.find((item) => item.id === equipmentId);
+  if (!model || !record || !equipment) return 0;
+
+  const nextMonth = record.monthIndex + 1;
+  const nextSeason = record.seasonIndex === 12 ? 1 : record.seasonIndex + 1;
+  const features = [nextMonth, nextSeason, equipment.pricePerDay, equipment.available];
+  return Math.max(0, predictWithModel(features, model));
+};
+
+const predictPrice = (equipmentId, expectedRentals) => {
+  const model = modelStore.price[equipmentId];
+  const record = getLatestRecord(equipmentId);
+  const equipment = equipmentCatalog.find((item) => item.id === equipmentId);
+  if (!model || !record || !equipment) return equipment?.pricePerDay || 0;
+
+  const nextMonth = record.monthIndex + 1;
+  const nextSeason = record.seasonIndex === 12 ? 1 : record.seasonIndex + 1;
+  const features = [nextMonth, nextSeason, expectedRentals, equipment.available];
+  return Math.max(0, predictWithModel(features, model));
 };
 
 const getDemandStats = (equipmentId) => {
-  const history = demandHistory[equipmentId] || [];
-  const avg = history.reduce((acc, item) => acc + item.rentals, 0) / (history.length || 1);
+  const avg = getAverageRentals(equipmentId);
+  const predicted = predictDemand(equipmentId);
   let level = "Low";
-  if (avg >= 7) level = "High";
-  else if (avg >= 4) level = "Medium";
-  return { avg: Math.round(avg * 10) / 10, level };
+  if (predicted >= 7) level = "High";
+  else if (predicted >= 4) level = "Medium";
+
+  return {
+    avg: Math.round(avg * 10) / 10,
+    predicted: Math.round(predicted * 10) / 10,
+    level,
+    mse: modelMetrics.demand[equipmentId] ?? 0,
+  };
 };
 
 const getPriceForecast = (equipmentId) => {
-  const history = demandHistory[equipmentId] || [];
-  const prices = history.map((item) => item.price);
-  const { slope, intercept } = linearRegression(prices);
-  const lastIndex = prices.length - 1;
-  const predictions = Array.from({ length: 7 }, (_, idx) => {
-    const value = slope * (lastIndex + idx + 1) + intercept;
-    return Math.max(0, Math.round(value));
-  });
-
-  if (!predictions.length) return 0;
-  const average = predictions.reduce((acc, val) => acc + val, 0) / predictions.length;
-  return Math.round(average);
+  const expectedRentals = predictDemand(equipmentId);
+  const predictedPrice = predictPrice(equipmentId, expectedRentals);
+  return Math.round(predictedPrice);
 };
 
 const getRecommendations = (selectedId) => {
+  const baseItem = equipmentCatalog.find((item) => item.id === selectedId);
+  if (!baseItem) return [];
+  const baseDemand = getAverageRentals(selectedId);
+  const baseVector = [baseItem.pricePerDay, baseItem.available, baseDemand];
+
   const scored = equipmentCatalog
     .filter((item) => item.id !== selectedId)
     .map((item) => {
-      const stats = getDemandStats(item.id);
-      return { ...item, score: stats.avg, level: stats.level };
+      const demand = getAverageRentals(item.id);
+      const vector = [item.pricePerDay, item.available, demand];
+      const distance = Math.sqrt(
+        vector.reduce((acc, value, idx) => acc + (value - baseVector[idx]) ** 2, 0)
+      );
+      const score = demand / (distance + 1);
+      const level = getDemandStats(item.id).level;
+      return { ...item, score, level };
     })
     .sort((a, b) => b.score - a.score)
     .slice(0, 3);
@@ -388,9 +532,10 @@ const updateInsights = () => {
 
   if (!equipment) {
     demandOutput.textContent = "--";
-    demandMeta.textContent = "Select equipment";
+    demandMeta.textContent = getTranslation("demandMetaDefault") || "Select equipment";
     forecastOutput.textContent = "--";
-    forecastMeta.textContent = "Based on recent rentals";
+    forecastMeta.textContent =
+      getTranslation("forecastMetaDefault") || "Based on recent rentals";
     riskOutput.textContent = "--";
     riskMeta.textContent = "--";
     recommendList.innerHTML = "";
@@ -399,11 +544,14 @@ const updateInsights = () => {
 
   const demandStats = getDemandStats(equipment.id);
   demandOutput.textContent = `${demandStats.level}`;
-  demandMeta.textContent = `Avg rentals: ${demandStats.avg} / month`;
+  demandMeta.textContent = `Predicted: ${demandStats.predicted} / month · MSE ${
+    Math.round(demandStats.mse * 10) / 10
+  }`;
 
   const forecast = getPriceForecast(equipment.id);
   forecastOutput.textContent = formatCurrency(forecast);
-  forecastMeta.textContent = "Avg predicted per day";
+  const priceMse = modelMetrics.price[equipment.id] ?? 0;
+  forecastMeta.textContent = `Model MSE: ${Math.round(priceMse)}`;
 
   let riskLevel = "Low";
   if (qty > equipment.available) riskLevel = "High";
@@ -499,6 +647,7 @@ const scrollToSection = (id) => {
   }
 };
 
+trainModels();
 renderCatalog(equipmentCatalog);
 renderEquipmentOptions();
 renderBookings();
