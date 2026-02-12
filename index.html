@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriRent — Farm Equipment Rentals</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <div>
+          <div class="header-top">
+            <p class="eyebrow" data-i18n="eyebrow">Farm Equipment Rental</p>
+            <label class="lang-switch">
+              <span data-i18n="languageLabel">Language</span>
+              <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+              </select>
+            </label>
+          </div>
+          <h1 data-i18n="heroTitle">AgriRent: Affordable tools for modern farming</h1>
+          <p class="lead" data-i18n="heroSubtitle">
+            Rent tractors, harvesters, and essential equipment on demand. Reduce capital
+            costs, increase productivity, and keep your farm flexible.
+          </p>
+          <div class="header-actions">
+            <button class="primary" id="browseBtn" data-i18n="browseBtn">Browse Equipment</button>
+            <button class="ghost" id="viewBookingsBtn" data-i18n="viewBookingsBtn">View Bookings</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div>
+            <h3>120+</h3>
+            <p>Tools available</p>
+          </div>
+          <div>
+            <h3>98%</h3>
+            <p>On-time delivery</p>
+          </div>
+          <div>
+            <h3>24/7</h3>
+            <p>Support line</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="catalog">
+        <div class="container">
+          <div class="section-title">
+            <div>
+              <h2 data-i18n="catalogTitle">Equipment Catalog</h2>
+              <p data-i18n="catalogSubtitle">Choose what you need and book in minutes.</p>
+            </div>
+            <div class="filters">
+              <label>
+                <span data-i18n="searchLabel">Search</span>
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Tractor, harvester..."
+                  data-i18n-placeholder="searchPlaceholder"
+                />
+              </label>
+              <label>
+                <span data-i18n="sortLabel">Sort by</span>
+                <select id="sortSelect">
+                  <option value="name" data-i18n="sortName">Name</option>
+                  <option value="price" data-i18n="sortPrice">Price / day</option>
+                  <option value="availability" data-i18n="sortAvailability">Availability</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="grid" id="catalogGrid"></div>
+        </div>
+      </section>
+
+      <section class="section alt" id="booking">
+        <div class="container booking-layout">
+          <div>
+            <h2 data-i18n="bookingTitle">Book a Rental</h2>
+            <p class="muted" data-i18n="bookingSubtitle">
+              Select equipment, dates, and quantity. Pricing updates automatically.
+            </p>
+            <form id="bookingForm" class="card">
+              <label>
+                <span data-i18n="equipmentLabel">Equipment</span>
+                <select id="equipmentSelect" required></select>
+              </label>
+              <div class="two-col">
+                <label>
+                  <span data-i18n="startDateLabel">Start date</span>
+                  <input type="date" id="startDate" required />
+                </label>
+                <label>
+                  <span data-i18n="endDateLabel">End date</span>
+                  <input type="date" id="endDate" required />
+                </label>
+              </div>
+              <div class="two-col">
+                <label>
+                  <span data-i18n="quantityLabel">Quantity</span>
+                  <input type="number" id="quantity" min="1" value="1" required />
+                </label>
+                <label>
+                  <span data-i18n="deliveryLabel">Delivery village</span>
+                  <input
+                    type="text"
+                    id="delivery"
+                    placeholder="e.g., Lakshmi Nagar"
+                    data-i18n-placeholder="deliveryPlaceholder"
+                    required
+                  />
+                </label>
+              </div>
+              <div class="price-box">
+                <div>
+                  <p class="muted" data-i18n="estimatedTotal">Estimated total</p>
+                  <h3 id="priceOutput">₹0</h3>
+                  <p class="muted" id="priceMeta" data-i18n="priceMetaDefault">
+                    Select dates to calculate
+                  </p>
+                </div>
+                <button class="primary" type="submit" data-i18n="confirmBooking">
+                  Confirm Booking
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="summary card">
+            <h3 data-i18n="howItWorksTitle">How it works</h3>
+            <ol>
+              <li data-i18n="step1">Select equipment and dates.</li>
+              <li data-i18n="step2">We verify availability instantly.</li>
+              <li data-i18n="step3">Pay on delivery or digitally.</li>
+              <li data-i18n="step4">Equipment arrives ready to use.</li>
+            </ol>
+            <div class="support">
+              <h4 data-i18n="helpTitle">Need help?</h4>
+              <p class="muted" data-i18n="helpSubtitle">
+                Call +91 90000 00000 for assisted bookings.
+              </p>
+            </div>
+          </aside>
+
+          <aside class="summary card insights">
+            <h3 data-i18n="insightsTitle">ML Insights (Basic)</h3>
+            <p class="muted" data-i18n="insightsSubtitle">
+              Simple predictions based on recent rental data.
+            </p>
+            <div class="insights-grid">
+              <div>
+                <p class="muted" data-i18n="demandLabel">Demand prediction</p>
+                <h3 id="demandOutput">--</h3>
+                <p class="muted" id="demandMeta" data-i18n="demandMetaDefault">
+                  Select equipment
+                </p>
+              </div>
+              <div>
+                <p class="muted" data-i18n="forecastLabel">Price forecast (next 7 days)</p>
+                <h3 id="forecastOutput">--</h3>
+                <p class="muted" id="forecastMeta" data-i18n="forecastMetaDefault">
+                  Based on recent rentals
+                </p>
+              </div>
+              <div>
+                <p class="muted" data-i18n="riskLabel">Availability risk</p>
+                <h3 id="riskOutput">--</h3>
+                <p class="muted" id="riskMeta">--</p>
+              </div>
+            </div>
+            <div class="insights-list">
+              <p class="muted" data-i18n="recommendLabel">Recommended add-ons</p>
+              <ul id="recommendList"></ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="bookings">
+        <div class="container">
+          <div class="section-title">
+            <div>
+              <h2 data-i18n="bookingsTitle">Recent Bookings</h2>
+              <p data-i18n="bookingsSubtitle">Track your reservations and equipment allocation.</p>
+            </div>
+          </div>
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="tableRef">Reference</th>
+                  <th data-i18n="tableEquipment">Equipment</th>
+                  <th data-i18n="tableDates">Dates</th>
+                  <th data-i18n="tableQuantity">Quantity</th>
+                  <th data-i18n="tableVillage">Village</th>
+                  <th data-i18n="tableStatus">Status</th>
+                  <th data-i18n="tableTotal">Total</th>
+                </tr>
+              </thead>
+              <tbody id="bookingTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p data-i18n="footer">AgriRent © 2026. Empowering sustainable agriculture.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
